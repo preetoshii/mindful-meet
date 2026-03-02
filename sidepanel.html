@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="panel">
+    <div class="section">
+      <div class="setting-row">
+        <span class="setting-label">Intention step</span>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-intentions" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">Breathwork step</span>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-breathwork" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div id="breathing-config" class="breathing-config">
+      <div class="config-section">
+        <div class="section-label">Pattern</div>
+        <div class="presets-row">
+          <button class="preset-chip" data-preset="calm">Calm</button>
+          <button class="preset-chip" data-preset="focus">Focus</button>
+          <button class="preset-chip" data-preset="energize">Energize</button>
+          <button class="preset-chip" data-preset="deep">Deep Relax</button>
+          <button class="preset-chip" data-preset="wimhof">Wim Hof</button>
+        </div>
+        <div class="preset-description" id="preset-description"></div>
+
+        <div class="section-label" id="timing-label">Timing</div>
+        <div class="slider-group">
+          <div class="slider-row">
+            <span class="slider-label">Inhale</span>
+            <input type="range" id="cfg-inhale" min="1" max="10" value="4" step="0.01" class="cfg-slider">
+            <span class="slider-value" id="val-inhale">4s</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">Hold</span>
+            <input type="range" id="cfg-hold" min="0" max="10" value="5" step="0.01" class="cfg-slider">
+            <span class="slider-value" id="val-hold">5s</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">Exhale</span>
+            <input type="range" id="cfg-exhale" min="1" max="10" value="6" step="0.01" class="cfg-slider">
+            <span class="slider-value" id="val-exhale">6s</span>
+          </div>
+        </div>
+
+        <div class="breaths-section" id="breaths-section-simple">
+          <div class="section-label">Required breaths</div>
+          <div class="stepper">
+            <button class="stepper-btn" id="breaths-minus">−</button>
+            <span class="stepper-value" id="val-breaths">3</span>
+            <span class="stepper-duration" id="duration-row">(60 sec)</span>
+            <button class="stepper-btn" id="breaths-plus">+</button>
+          </div>
+        </div>
+
+        <div class="breaths-section wimhof-config" id="wimhof-config" style="display:none">
+          <div class="section-label">Required rounds</div>
+          <div class="stepper">
+            <button class="stepper-btn" id="wh-rounds-minus">−</button>
+            <span class="stepper-value" id="wh-val-rounds">1</span>
+            <button class="stepper-btn" id="wh-rounds-plus">+</button>
+          </div>
+          <div class="section-label" style="margin-top: 48px">Power breaths per round</div>
+          <div class="stepper">
+            <button class="stepper-btn" id="wh-breaths-minus">−</button>
+            <span class="stepper-value" id="wh-val-breaths">10</span>
+            <button class="stepper-btn" id="wh-breaths-plus">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Previewer: standalone, anchored toward bottom -->
+  <div id="preview-area" class="preview-area">
+    <div class="preview-container">
+      <div class="preview-circle" id="preview-circle"></div>
+      <div class="preview-phase" id="preview-phase"></div>
+    </div>
+  </div>
+
+  <div class="theme-toggle-row">
+    <button class="theme-reset-btn" id="theme-reset" title="Reset to system default">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button class="theme-toggle-btn" id="theme-toggle" title="Toggle light/dark mode">
+      <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
