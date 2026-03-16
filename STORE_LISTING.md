@@ -139,12 +139,12 @@ Guides users through a brief breathing exercise and intention-setting step befor
 
 ### Website
 ```
-[YOU] — Optional. Could be a GitHub repo URL or a simple landing page.
+https://github.com/preetoshii/mindful-meet
 ```
 
 ### Support URL / Email
 ```
-[YOU] — An email address or link to a GitHub Issues page for bug reports.
+https://github.com/preetoshii/mindful-meet/issues
 ```
 
 ---
@@ -184,8 +184,8 @@ Pay at: https://chrome.google.com/webstore/devconsole/register
 ## How to Create the ZIP for Upload
 
 ```bash
-cd /Users/preetoshi/breathe-and-join
-zip -r mindful-meetings.zip . -x "*.DS_Store" "Meet - Studios*" "SPEC.md" "STORE_LISTING.md" ".git/*"
+cd /Users/preetoshi/mindful-meet
+zip -r mindful-meet.zip . -x "*.DS_Store" "Meet - Studios*" "SPEC.md" "STORE_LISTING.md" "SESSION_LOG.md" ".git/*"
 ```
 
 This creates `mindful-meetings.zip` excluding the reference HTML file, spec, this template, and git files. Upload this ZIP to the Chrome Web Store Developer Dashboard.
