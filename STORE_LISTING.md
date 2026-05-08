@@ -72,13 +72,13 @@ Mindful Meet replaces the "Join" button on Google Meet with "Mindful Join." Clic
 
 • Set an intention — Pick what matters to you for this meeting. "Be fully present." "Listen deeply." "Trust my gut." Select one or many. Your intentions float softly on screen during the call as a quiet anchor.
 
-• Breathe — A guided breathing circle walks you through a few deep breaths. The circle expands as you inhale, contracts as you exhale. Choose from presets like Calm, Focus, Energize, Deep Relax, or even Wim Hof — or dial in your own timing.
+• Breathe — A guided breathing circle walks you through a few deep breaths. The circle expands as you inhale, contracts as you exhale. Choose from presets like Calm, Focus, Energize, or Deep Relax — or dial in your own timing.
 
-About 60 seconds later, you join your meeting. That's it. One tiny ritual, woven into a moment you were already going to have.
+Usually about 30–50 seconds of breathing (plus a short intention step if you use it), then you join your meeting. That's it. One tiny ritual, woven into a moment you were already going to have.
 
 — THE DETAILS —
 
-• Multiple breathing presets: Calm (4-5-6), Focus (4-4-4), Energize (3-0-3), Deep Relax (4-7-8), Wim Hof
+• Multiple breathing presets: Calm (4-3-6), Focus (4-4-4), Energize (3-0-3), Deep Relax (4-7-8)
 • Fully customizable timing — adjust inhale, hold, exhale with sliders
 • Intentions persist on screen during your meeting as a gentle reminder
 • Skipping is allowed — limited skip tokens that refill after each completed session, because sometimes you're just late and that's okay (though I'd recommend it most for those moments)

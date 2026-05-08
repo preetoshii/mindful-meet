@@ -7,9 +7,9 @@ const SETTING_DEFAULTS = {
   intentionsEnabled: true,
   breathworkEnabled: true,
   inhaleMs: 4000,
-  holdMs: 5000,
+  holdMs: 3000,
   exhaleMs: 6000,
-  breathCount: 3,
+  breathCount: 2,
   multiStepConfig: null,  // null = simple cycle, object = multi-step (e.g. Wim Hof)
 };
 
@@ -18,6 +18,7 @@ const SKIP_STORAGE_KEY = 'mindful_meetings_skips';
 const SESSION_DONE_KEY = 'mindful_meetings_done_';
 const INTENTIONS_STORAGE_KEY = 'mindful_meetings_intentions';
 const SELECTED_INTENTION_KEY = 'mindful_meetings_selected_';
+const SESSION_TIMEOUT_MS = 60 * 60 * 1000; // 1 hour - only suppress prompt if completed within this window
 
 const DEFAULT_INTENTIONS = [
   'Be fully present',
@@ -115,10 +116,10 @@ const meetingCode = meetingMatch ? meetingMatch[1] : null;
 
 if (!meetingCode) {
   // Not a meeting lobby
-} else if (sessionStorage.getItem(SESSION_DONE_KEY + meetingCode)) {
-  // Already done for this meeting — also check if we need floating intention
+} else if (isSessionStillValid(meetingCode)) {
+  // Already done for this meeting within the time window — also check if we need floating intention
   try {
-    const savedIntentions = JSON.parse(sessionStorage.getItem(SELECTED_INTENTION_KEY + meetingCode));
+    const savedIntentions = JSON.parse(localStorage.getItem(SELECTED_INTENTION_KEY + meetingCode) || sessionStorage.getItem(SELECTED_INTENTION_KEY + meetingCode) || 'null');
     if (savedIntentions && savedIntentions.length > 0) {
       pollForMeeting(savedIntentions);
     }
@@ -1140,11 +1141,47 @@ function watchForMeetingEnd() {
 // ============================================================
 // HELPERS
 // ============================================================
+function isSessionStillValid(meetingCode) {
+  // Check localStorage first (new format), then sessionStorage (old format) for migration
+  let doneValue = localStorage.getItem(SESSION_DONE_KEY + meetingCode);
+  if (!doneValue) {
+    doneValue = sessionStorage.getItem(SESSION_DONE_KEY + meetingCode);
+    // If found in sessionStorage, migrate to localStorage
+    if (doneValue) {
+      sessionStorage.removeItem(SESSION_DONE_KEY + meetingCode);
+    }
+  }
+  
+  if (!doneValue) return false;
+  
+  // Check if it's the old format (just 'true') or new format (timestamp)
+  if (doneValue === 'true') {
+    // Old format - treat as expired so it gets reset to new format
+    return false;
+  }
+  
+  // New format - parse timestamp and check if within time window
+  const timestamp = parseInt(doneValue, 10);
+  if (isNaN(timestamp)) return false;
+  
+  const now = Date.now();
+  const elapsed = now - timestamp;
+  return elapsed < SESSION_TIMEOUT_MS;
+}
+
 function markSessionDone(selectedIntentions) {
   if (meetingCode) {
-    sessionStorage.setItem(SESSION_DONE_KEY + meetingCode, 'true');
+    // Store timestamp in localStorage (persists across sessions) for time-based expiration
+    const timestamp = Date.now().toString();
+    localStorage.setItem(SESSION_DONE_KEY + meetingCode, timestamp);
+    // Also clear any old sessionStorage entry
+    sessionStorage.removeItem(SESSION_DONE_KEY + meetingCode);
+    
     if (selectedIntentions && selectedIntentions.length > 0) {
-      sessionStorage.setItem(SELECTED_INTENTION_KEY + meetingCode, JSON.stringify(selectedIntentions));
+      // Store intentions in localStorage so they persist across sessions too
+      localStorage.setItem(SELECTED_INTENTION_KEY + meetingCode, JSON.stringify(selectedIntentions));
+      // Clear old sessionStorage entry
+      sessionStorage.removeItem(SELECTED_INTENTION_KEY + meetingCode);
     }
   }
 }

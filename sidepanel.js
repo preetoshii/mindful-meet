@@ -8,11 +8,12 @@ window.addEventListener('beforeunload', () => {
   chrome.runtime.sendMessage({ action: 'sidePanelClosed' });
 });
 
+// Per-cycle duration = inhale + hold + exhale + hold (after exhale). Totals target ~40s or less.
 const PRESETS = {
-  calm:     { inhale: 4, hold: 5, exhale: 6, breaths: 3 },
-  focus:    { inhale: 4, hold: 4, exhale: 4, breaths: 4 },
-  energize: { inhale: 3, hold: 0, exhale: 3, breaths: 8 },
-  deep:     { inhale: 4, hold: 7, exhale: 8, breaths: 2 },
+  calm:     { inhale: 4, hold: 3, exhale: 6, breaths: 2 },   // 16s × 2 = 32s
+  focus:    { inhale: 4, hold: 4, exhale: 4, breaths: 2 },   // 16s × 2 = 32s
+  energize: { inhale: 3, hold: 0, exhale: 3, breaths: 6 },   // 6s × 6 = 36s
+  deep:     { inhale: 4, hold: 7, exhale: 8, breaths: 1 },    // 26s × 1 = 26s (one full 4-7-8-style cycle)
   wimhof:   {
     multiStep: true,
     description: 'Power breaths, breath hold, recovery.',
@@ -31,15 +32,15 @@ const DEFAULTS = {
   intentionsEnabled: true,
   breathworkEnabled: true,
   inhaleMs: 4000,
-  holdMs: 5000,
+  holdMs: 3000,
   exhaleMs: 6000,
-  breathCount: 3,
+  breathCount: 2,
   activePreset: 'calm',
 };
 
 let els = {};
 let currentPreset = 'calm';
-let breathsCount = 3;
+let breathsCount = 2;
 let wimHofBreaths = 10;
 let wimHofRounds = 1;
 let previewTimeout = null;
